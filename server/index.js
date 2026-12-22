@@ -2,6 +2,8 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import { connectDB } from "./config/database.js";
+import { errorHandler } from "./middleware/errorHandler.js";
+import authRoute from "./routes/authRoute.js";
 
 dotenv.config();
 
@@ -27,7 +29,8 @@ app.get('/api/health',(req,res)=>{
         timestamp: new Date().toISOString()
     })
 })
-
+app.use("/api/auth",authRoute); // Use the auth routes for authentication endpoints
+app.use(errorHandler); // Use the error handler middleware
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
